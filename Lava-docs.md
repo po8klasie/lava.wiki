@@ -1,4 +1,3 @@
-# Lava docs
 ## Table of contents
 1. [Creating Lava instance](https://github.com/WarsawLO/lava/wiki/Home)
     * [URLs](https://github.com/WarsawLO/lava/wiki/URLs)
