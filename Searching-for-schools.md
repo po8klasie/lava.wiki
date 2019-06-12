@@ -4,8 +4,7 @@ const fs = require('fs')
 const SearchConfig = require('@warsawlo/lava/utils/SearchConfig')
 const searchResultsToJSON = require('@warsawlo/lava/utils/searchResultsToJSON')
 const { 
-    WARSAW_AFTER_SECONDARY_SCHOOL_URL,
-    WARSAW_AFTER_PRIMARY_SCHOOL_URL
+    WARSAW_AFTER_SECONDARY_SCHOOL_URL
     } = require('@warsawlo/lava/urls/2019')
 
 const Lava = require('./src/Lava')({
@@ -22,6 +21,7 @@ const Lava = require('./src/Lava')({
   results
   .pipe(searchResultsToJSON)
   .pipe(fs.createWriteStream('./schools.json'))
+})
 ```
 ### Whats going on here?
 1. Search instance is created.
@@ -54,7 +54,7 @@ const Lava = require('./src/Lava')({
         * ``Żyrardów``
 IMPORTANT!!! After getting results you have to call Search.cleanUp() in order to close running under the hood puppeteer browser
 4. Result is readable stream of objects with following properties
-    * `id`` - Recruitment system school ID
+    * ``id`` - Recruitment system school ID
     * ``name`` - School name
 5. Stream is being piped thru searchResultsToJSON function to create JSON array
 6. Data is being saved to ``schools.json`` file
